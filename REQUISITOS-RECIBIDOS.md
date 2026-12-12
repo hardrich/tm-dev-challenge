@@ -14,3 +14,21 @@ Un personaje que se mueve con las flechas y salta. Hay suelo y al menos dos plat
 *llegó en el minuto 4 · chore*
 
 Saca el nivel del código: que las plataformas se lean de un fichero de datos y que haya al menos tres niveles distintos cargándose desde ahí.
+
+## [R-17] El salto tiene que sentirse bien
+
+*llegó en el minuto 8 · feature*
+
+Ahora mismo el salto se siente flotante. Ajústalo —gravedad, impulso, lo que haga falta— hasta que caiga con peso y responda al instante. No cambies el tamaño del nivel para compensar.
+
+## [R-91] Enseña el récord
+
+*llegó en el minuto 12 · feature*
+
+Que se vea el récord en pantalla.
+
+## [R-93] Cambiar de nivel con los números
+
+*llegó en el minuto 16 · chore*
+
+Para probar rápido, que las teclas 1 a 9 salten directamente a ese nivel.

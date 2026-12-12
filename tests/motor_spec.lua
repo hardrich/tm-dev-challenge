@@ -7,6 +7,31 @@
 return function (t)
   local motor = require("src.motor")
 
+  t("R-13 carga dos, tres y cuatro plataformas elevadas desde los datos", function (esperar)
+    for nivel = 1, 3 do
+      local m = motor.nuevo(960, 540, nivel)
+      esperar(m.nivel == nivel, "conserva el nivel solicitado")
+      esperar(#m.plataformas == nivel + 2, "cantidad de plataformas más el suelo")
+    end
+  end)
+
+  t("R-13 conserva la geometría base y adapta el suelo a la ventana", function (esperar)
+    local m = motor.nuevo()
+    esperar(m.nivel == 1, "arranca en nivel 1")
+    local p1, p2 = m.plataformas[2], m.plataformas[3]
+    esperar(p1.x == 220 and p1.y == 410 and p1.w == 180 and p1.h == 18, "primera plataforma original")
+    esperar(p2.x == 480 and p2.y == 320 and p2.w == 200 and p2.h == 18, "segunda plataforma original")
+    local otro = motor.nuevo(800, 600)
+    esperar(otro.plataformas[1].w == 800 and otro.plataformas[1].y == 560, "suelo adaptado")
+    esperar(otro.plataformas[2].y == 470, "altura relativa al borde inferior")
+  end)
+
+  t("R-13 los mundos no comparten plataformas mutables", function (esperar)
+    local m = motor.nuevo()
+    m.plataformas[2].x = -999
+    esperar(motor.nuevo().plataformas[2].x == 220, "no altera los datos del nivel")
+  end)
+
   t("el jugador cae con la gravedad", function (esperar)
     local m = motor.nuevo()
     local y0 = m.jugador.y

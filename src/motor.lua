@@ -11,23 +11,27 @@
 
 local motor = {}
 motor.__index = motor
+local datos = require("src.niveles")
 
 local GRAVEDAD = 1800      -- px/s²
 local VELOCIDAD = 260      -- px/s en horizontal
 local IMPULSO = 620        -- px/s al saltar
 
 --- Un mundo nuevo, con su suelo y sus plataformas.
-function motor.nuevo(ancho, alto)
+function motor.nuevo(ancho, alto, nivel)
   local m = setmetatable({}, motor)
+  m.nivel = nivel or 1
+  local definicion = assert(datos.niveles[m.nivel], "Nivel inexistente: " .. tostring(m.nivel))
   m.ancho, m.alto = ancho or 960, alto or 540
   m.jugador = { x = 80, y = 100, vx = 0, vy = 0, w = 28, h = 36, enSuelo = false }
   m.plataformas = {
-    { x = 0,   y = m.alto - 40, w = m.ancho, h = 40 },   -- el suelo
-    -- Cada escalón sube 90 px: el salto llega a unos 107 (IMPULSO² / 2·GRAVEDAD),
-    -- así que con más de eso la plataforma se ve pero no se alcanza.
-    { x = 220, y = m.alto - 130, w = 180, h = 18 },
-    { x = 480, y = m.alto - 220, w = 200, h = 18 },
+    { x = 0, y = m.alto - datos.suelo.altura, w = m.ancho, h = datos.suelo.altura },
   }
+  for _, p in ipairs(definicion.plataformas) do
+    m.plataformas[#m.plataformas + 1] = {
+      x = p.x, y = m.alto - p.desdeAbajo, w = p.w, h = p.h,
+    }
+  end
   m.inicio = { x = m.jugador.x, y = m.jugador.y }
   return m
 end
