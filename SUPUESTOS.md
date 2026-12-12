@@ -14,6 +14,8 @@ Formato libre; el contenido importa más que la forma.
 
 ## Lo que dejé fuera, y por qué
 
+- **R-01 — El personaje corre y salta:** No agregué una implementación nueva porque ya forma parte de la funcionalidad base, validada manualmente por el candidato. Se conservan el movimiento, el salto, el suelo, las dos plataformas y las colisiones. Según su comprobación, los golpes laterales no sacan al personaje de la pantalla; salir al caer del piso o plataforma principal es un comportamiento esperado que se conserva para favorecer el reintento. Esta caída se acepta como excepción al enunciado «no se sale de la pantalla».
+
 Lo mismo, para lo que no hiciste. Dejar algo fuera con el motivo escrito puntúa
 más que entregarlo a medias.
 
