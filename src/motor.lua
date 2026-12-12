@@ -13,9 +13,7 @@ local motor = {}
 motor.__index = motor
 local datos = require("src.niveles")
 
-local GRAVEDAD = 1800      -- px/s²
 local VELOCIDAD = 260      -- px/s en horizontal
-local IMPULSO = 620        -- px/s al saltar
 
 --- Un mundo nuevo, con su suelo y sus plataformas.
 function motor.nuevo(ancho, alto, nivel)
@@ -23,6 +21,8 @@ function motor.nuevo(ancho, alto, nivel)
   m.nivel = nivel or 1
   local definicion = assert(datos.niveles[m.nivel], "Nivel inexistente: " .. tostring(m.nivel))
   m.ancho, m.alto = ancho or 960, alto or 540
+  -- Ajustables por mundo: subida más corta sin perder los escalones de 90 px.
+  m.fisica = { gravedad = 2200, impulso = 710 }
   m.jugador = { x = 80, y = 100, vx = 0, vy = 0, w = 28, h = 36, enSuelo = false }
   m.plataformas = {
     { x = 0, y = m.alto - datos.suelo.altura, w = m.ancho, h = datos.suelo.altura },
@@ -49,11 +49,11 @@ function motor:actualizar(dt, entrada)
   if entrada.izquierda then j.vx = -VELOCIDAD end
   if entrada.derecha then j.vx = VELOCIDAD end
   if entrada.saltar and j.enSuelo then
-    j.vy = -IMPULSO
+    j.vy = -self.fisica.impulso
     j.enSuelo = false
   end
 
-  j.vy = j.vy + GRAVEDAD * dt
+  j.vy = j.vy + self.fisica.gravedad * dt
 
   -- Se mueve un eje cada vez: así una colisión en X no se come la de Y, que es
   -- de donde salen los bugs de atravesar esquinas.

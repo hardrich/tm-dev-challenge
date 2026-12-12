@@ -7,6 +7,34 @@
 return function (t)
   local motor = require("src.motor")
 
+  t("R-17 el salto responde en el primer paso y vuelve antes de 0.65 segundos", function (esperar)
+    for _, dt in ipairs({ 1 / 60, 1 / 30 }) do
+      local m = motor.nuevo()
+      local j = m.jugador
+      j.y, j.enSuelo = m.plataformas[1].y - j.h, true
+      local inicioY, minimoY = j.y, j.y
+      m:actualizar(dt, { saltar = true })
+      esperar(j.vy < 0 and j.y < inicioY, "sube en la misma actualización")
+      local tiempo = dt
+      while not j.enSuelo and tiempo < 1 do
+        minimoY = math.min(minimoY, j.y)
+        m:actualizar(dt, {})
+        tiempo = tiempo + dt
+      end
+      esperar(j.enSuelo and tiempo < 0.65, "aterriza antes de 0.65 s")
+      esperar(inicioY - minimoY >= 90, "mantiene altura para los escalones")
+    end
+  end)
+
+  t("R-17 permite ajustar gravedad e impulso por mundo", function (esperar)
+    local m = motor.nuevo()
+    m.fisica.gravedad, m.fisica.impulso = 2000, 700
+    m.jugador.y, m.jugador.enSuelo = 464, true
+    m:actualizar(0.01, { saltar = true })
+    esperar(math.abs(m.jugador.vy + 680) < 0.001, "usa los valores configurados")
+    esperar(motor.nuevo().fisica.gravedad == 2200, "no cambia otros mundos")
+  end)
+
   t("R-13 carga dos, tres y cuatro plataformas elevadas desde los datos", function (esperar)
     for nivel = 1, 3 do
       local m = motor.nuevo(960, 540, nivel)
