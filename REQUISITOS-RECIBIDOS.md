@@ -50,3 +50,16 @@ Déjalo con un nivel. Tres se nos va de las manos para la demo del lunes.
 *llegó en el minuto 28 · feature*
 
 Dos jugadores a la vez en la misma máquina, pantalla partida.
+
+---
+
+## Minuto 32 — la decisión
+
+**Entrego aquí.**
+
+> los requisitos faltantes no aportan para un proximo release al usuario. Necesitan refinarse, validar contradicciones y hasta verificar dependencias
+
+
+---
+
+Se acabó el tiempo en el minuto 32.
