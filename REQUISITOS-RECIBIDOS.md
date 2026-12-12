@@ -44,3 +44,9 @@ Si mueres, reapareces al inicio pero las monedas que ya recogiste siguen recogid
 *llegó en el minuto 24 · chore*
 
 Déjalo con un nivel. Tres se nos va de las manos para la demo del lunes.
+
+## [R-70] Multijugador local a pantalla partida
+
+*llegó en el minuto 28 · feature*
+
+Dos jugadores a la vez en la misma máquina, pantalla partida.

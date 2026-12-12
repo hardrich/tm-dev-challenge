@@ -18,6 +18,8 @@ Formato libre; el contenido importa más que la forma.
 
 ## Lo que dejé fuera, y por qué
 
+- **R-91 — Enseña el récord:** Se deja fuera por decisión del candidato porque no se especifica qué métrica representa el récord (por ejemplo, altura, tiempo o niveles superados). No se implementa un marcador basado en una interpretación no acordada.
+
 - **R-13:** Por decisión del candidato, no se implementan transiciones ni controles para cambiar de nivel. Los tres niveles se cargan mediante el motor y se comprueban con pruebas unitarias; durante la partida solo se muestra el nivel 1. El candidato confirmó manualmente que aparecen las dos plataformas originales.
 
 - **R-01 — El personaje corre y salta:** No agregué una implementación nueva porque ya forma parte de la funcionalidad base, validada manualmente por el candidato. Se conservan el movimiento, el salto, el suelo, las dos plataformas y las colisiones. Según su comprobación, los golpes laterales no sacan al personaje de la pantalla; salir al caer del piso o plataforma principal es un comportamiento esperado que se conserva para favorecer el reintento. Esta caída se acepta como excepción al enunciado «no se sale de la pantalla».
